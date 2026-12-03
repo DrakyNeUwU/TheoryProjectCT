@@ -31,7 +31,6 @@ TheoryProjectCT/
 ├── meal_planning.py               # Constrained portion allocation <= max_capacity (allocate_meals)
 ├── app.py                         # Interactive Streamlit dashboard
 ├── DATA_NOTES.md                  # Scenario facts vs. demo assumptions
-├── Report_Full_EN.md              # Complete project report (Sections 1–13)
 ├── requirements.txt
 └── README.md
 ```
@@ -62,5 +61,5 @@ Expected result: **18 passed** (`13` in `tests/test_prediction.py` + `5` in `tes
 
 ## Git Branch Status
 
-- `main`: Final integrated and verified codebase (Demand Prediction + Meal Allocation + Streamlit UI + Report)
+- `main`: Final integrated and verified codebase (Demand Prediction + Meal Allocation + Streamlit UI)
 - `feature/meal-planning-app`: Role 2 development branch (merged into `main`)
