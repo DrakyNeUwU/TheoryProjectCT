@@ -1,0 +1,3 @@
+date,day_of_week,dish,portions_sold,sold_out_time,school_event
+2026-11-23,Monday,chicken_rice,40,11:45,false
+2026-11-23,Monday,chicken_noodle_soup,25,,false
