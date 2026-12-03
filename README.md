@@ -56,6 +56,54 @@ for each dish:
 
 Nếu phần dư bằng nhau, thứ tự ưu tiên là cơm gà rồi mì gà. Nếu dự báo của một món thấp hơn số suất đã đặt gốc, M2 dùng số suất đã đặt làm mức nhu cầu tối thiểu trước khi chuyển món.
 
+## Thuật toán dự báo nhu cầu của M1
+
+M1 chạy Adjusted Weighted Moving Average (AWMA) độc lập cho từng món. Với dữ liệu mẫu, dự báo trước điều chỉnh sự kiện là 41,4 suất cơm gà và 23,1 suất mì gà. Hệ số sự kiện giả định 20% đưa hai giá trị lên 49,68 và 27,72, rồi làm tròn lên thành 50 và 28 suất.
+
+```mermaid
+flowchart TD
+    A[Kiểm tra danh sách bản ghi, trạng thái sự kiện và beta] --> B{Còn bản ghi?}
+    B -- Có --> C{Bán hết và có bằng chứng thiếu suất?}
+    C -- Không --> D[Dùng số suất đã bán]
+    C -- Có --> E{Biết số suất thiếu?}
+    E -- Có --> F[Cộng số suất thiếu vào doanh số]
+    E -- Không --> G[Nhân doanh số với 1 + alpha]
+    D --> H[Cộng nhu cầu có trọng số và tổng trọng số]
+    F --> H
+    G --> H
+    H --> B
+    B -- Không --> I{Tổng trọng số dương?}
+    I -- Không --> J[Báo lỗi dữ liệu]
+    I -- Có --> K[Tính trung bình có trọng số]
+    K --> L{Có sự kiện?}
+    L -- Có --> M[Nhân dự báo với 1 + beta]
+    L -- Không --> N[Làm tròn lên và trả nhu cầu]
+    M --> N
+```
+
+```text
+predict_demand(records, event, beta):
+    validate records is nonempty, event is boolean, and beta is finite and nonnegative
+    weighted_sum = 0
+    total_weight = 0
+    for each record:
+        validate record
+        adjusted = record.sales
+        if record.sold_out and record.unmet_evidence:
+            if record.unmet_demand is known:
+                adjusted += record.unmet_demand
+            else:
+                adjusted *= 1 + record.alpha
+        weighted_sum += adjusted * record.weight
+        total_weight += record.weight
+    if total_weight <= 0:
+        raise ValueError
+    demand = weighted_sum / total_weight
+    if event:
+        demand *= 1 + beta
+    return ceiling(demand)
+```
+
 ## Demo Application
 
 Chạy từ thư mục dự án bằng Python 3.8+.
@@ -64,7 +112,7 @@ Chạy từ thư mục dự án bằng Python 3.8+.
 python app.py
 python app.py --switch P001 P002 P003 P004
 python app.py --no-event --capacity 100
-python -m unittest discover -v
+python -m unittest discover -s tests -p test_prediction.py -v
 ```
 
 | Kịch bản sự kiện, công suất 65 | Nhu cầu cơm / mì | Chuẩn bị cơm / mì | Thiếu cơm / mì |
