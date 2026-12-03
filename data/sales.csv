@@ -1,3 +1,7 @@
-date,day_of_week,dish,portions_sold,sold_out_time,school_event
-2026-11-23,Monday,chicken_rice,40,11:45,false
-2026-11-23,Monday,chicken_noodle_soup,25,,false
+dish_id,week_offset,sales,sold_out,sold_out_time,unmet_evidence,unmet_demand,alpha,weight,source
+chicken_rice,1,40,True,11:45,True,,0.15,0.5,mixed
+chicken_rice,2,38,False,,False,,0.0,0.3,simulated
+chicken_rice,3,35,False,,False,,0.0,0.2,simulated
+chicken_noodle_soup,1,25,False,,False,,0.0,0.5,simulated
+chicken_noodle_soup,2,22,False,,False,,0.0,0.3,simulated
+chicken_noodle_soup,3,20,False,,False,,0.0,0.2,simulated

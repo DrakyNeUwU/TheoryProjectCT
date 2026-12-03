@@ -1,2 +1,5 @@
-date,dish,quantity,switchable_to
-2026-11-30,chicken_rice,4,chicken_noodle_soup
+preorder_id,original_dish,alternative_dish,quantity,switch_status,source
+P001,chicken_rice,chicken_noodle_soup,1,pending,mixed
+P002,chicken_rice,chicken_noodle_soup,1,pending,mixed
+P003,chicken_rice,chicken_noodle_soup,1,pending,mixed
+P004,chicken_rice,chicken_noodle_soup,1,pending,mixed
