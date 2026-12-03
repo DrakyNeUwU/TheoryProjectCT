@@ -21,17 +21,26 @@ Smart-Cafeteria-Assistant/
 └── README.md
 ```
 
-## Setup & Run
+## Setup & Run (Windows PowerShell / CMD)
 
-```bash
+```powershell
+py -3.14 -m pip install -r requirements.txt
+py -3.14 -m streamlit run app.py
+```
+
+*(Optional — using a virtual environment `.venv`)*:
+
+```powershell
+py -3.14 -m venv .venv
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
 ## Run Tests
 
-```bash
-pytest
+```powershell
+py -3.14 -m pytest -v
 ```
 
 ## Git Branch Workflow
