@@ -1,4 +1,4 @@
-# Smart Cafeteria Meal Planning Assistant — Complete Report (Sections 1–13)
+# Smart Cafeteria Meal Planning Assistant — Final Report
 
 **TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN — ĐẠI HỌC QUỐC GIA TP.HCM**  
 **KHOA CÔNG NGHỆ THÔNG TIN**  
@@ -36,7 +36,7 @@ Cafeteria managers need to decide how many portions of each dish to prepare befo
 
 ### 2.2. Project Overview
 
-The **Smart Cafeteria Meal Planning Assistant** is a proposed decision-support application for cafeteria managers. It uses sales from comparable days, preorder information, school events, and available ingredients to estimate demand and recommend meal quantities. The project focuses on chicken rice and chicken noodle soup, as described in *Topic 3: Planning Cafeteria Meals* [1].
+The **Smart Cafeteria Meal Planning Assistant** is a decision-support application for cafeteria managers. It uses sales from comparable days, preorder information, school events, and available ingredients to estimate demand and recommend meal quantities. The project focuses on chicken rice and chicken noodle soup, as described in *Topic 3: Planning Cafeteria Meals* [1].
 
 The project applies computational thinking to turn an uncertain planning problem into a structured workflow. Pattern recognition helps identify demand signals, abstraction selects relevant data, decomposition separates the planning tasks, and algorithm design converts these tasks into a repeatable process.
 
@@ -71,7 +71,7 @@ The manager must decide how many portions of each dish to prepare despite incomp
 
 ### 3.3. Output
 
-M1 returns an integer estimate of total demand for each dish (`est_rice_demand`, `est_noodle_demand`). M2 uses these estimates to show adjusted demand, reserved portions, recommended preparation quantities, and forecast shortages for the selected scenario.
+The Demand Prediction module produces an integer estimate of total demand for each dish (`est_rice_demand`, `est_noodle_demand`). The Meal Allocation module uses these estimates to display adjusted demand, reserved portions, recommended preparation quantities, and capacity warnings for the selected scenario.
 
 ### 3.4. Constraints
 
@@ -101,11 +101,7 @@ The proposed prototype focuses on daily planning for two dishes. It does not cov
 | UC5 | View Recommended Plan & Charts | Display recommended portion counts (`Chicken Rice Prep`, `Chicken Noodle Soup Prep`), capacity utilization (`Capacity Used`, e.g., `65 / 65`), capacity-exceeded warnings, the Altair grouped bar chart (`Estimated Demand vs. Allocated Prep`), and the `Switch Sensitivity (0 / 2 / 4 Switches)` table. |
 | UC6 | Confirm & Send Plan to Kitchen | Manager clicks `"Confirm Plan for Kitchen"` to lock in the final portion counts and send the preparation plan to kitchen staff. |
 
-### 4.3. Use Case Diagram
-
-*(Insert Use Case Diagram image here.)*
-
-### 4.4. Main Use Case Specification: Daily Meal Planning
+### 4.3. Main Use Case Specification: Daily Meal Planning
 
 * **Use Case:** Daily Meal Planning (UC1 → UC6)
 * **Actors:** Cafeteria Manager (Primary), Kitchen Staff (Secondary)
@@ -125,31 +121,29 @@ The proposed prototype focuses on daily planning for two dishes. It does not cov
 
 ### 5.1. Purpose of Decomposition
 
-Planning cafeteria meals under a shared ingredient cap and shifting demand involves multiple coupled factors: censored historical sales from early stockouts, school-event demand spikes, flexible customer preorders, and a hard 65-portion limit. Using Decomposition in Computational Thinking, the problem is broken down into 4 independent modules, making algorithm design clearer, enabling clean parallel work between two team members (M1 and M2), and allowing each module to be unit-tested before integration.
+Planning cafeteria meals under a shared ingredient cap and shifting demand involves multiple coupled factors: censored historical sales from early stockouts, school-event demand spikes, flexible customer preorders, and a hard 65-portion limit. Using Decomposition in Computational Thinking, the problem is broken down into 4 independent modules, making algorithm design clearer and allowing each module to be unit-tested before integration.
 
 ### 5.2. System Decomposition Structure
 
 * **Root Problem:** Smart Cafeteria Meal Planning Assistant (Optimal meal plan ≤ 65 portions)
-  1. **Data Processing & Demand Forecasting (M1):** Load `sales.csv` and `preorders.csv`; compensate for censored demand when chicken rice sells out early (11:45); apply school-event demand uplift.
-  2. **Preorder & Switch Management (M2):** Separate fixed preorders from 4 switchable chicken rice preorders; compute rice-to-noodles shift across 0–4 switching customers.
-  3. **Constrained Meal Allocation (M2):** Enforce total portions ≤ 65 (or configured `max_capacity`); respect minimum fixed preorders while splitting remaining capacity proportionally; generate capacity status warning when estimated demand exceeds capacity.
-  4. **UI & Visualization Dashboard (M2):** Interactive sidebar inputs and switch slider in Streamlit; KPI metrics, status banner, comparison table, and bar chart.
-
-*(Insert Decomposition Diagram image here if applicable.)*
+  1. **Data Processing & Demand Forecasting:** Load `sales.csv` and `preorders.csv`; compensate for censored demand when chicken rice sells out early (11:45); apply school-event demand uplift.
+  2. **Preorder & Switch Management:** Separate fixed preorders from 4 switchable chicken rice preorders; compute rice-to-noodles shift across 0–4 switching customers.
+  3. **Constrained Meal Allocation:** Enforce total portions ≤ 65 (or configured `max_capacity`); respect minimum fixed preorders while splitting remaining capacity proportionally; generate capacity status warning when estimated demand exceeds capacity.
+  4. **UI & Visualization Dashboard:** Interactive sidebar inputs and switch slider in Streamlit; KPI metrics, status banner, comparison table, and bar chart.
 
 ### 5.3. Component Breakdown
 
-| No. | Component (Sub-problem) | Specific Responsibilities | Module File | Owner |
-| :---: | :--- | :--- | :--- | :---: |
-| 1 | Data Processing & Demand Forecasting | Load historical sales and preorders; adjust for early stockout (40 chicken rice sold out at 11:45); apply event uplift. | `data_processing.py`, `demand_prediction.py` | M1 |
-| 2 | Preorder Management | Separate fixed preorders from the 4 switchable chicken rice preorders; compute updated preorder counts and min/max bounds for 0–4 switches. | `preorder_management.py` | M2 |
-| 3 | Meal Allocation | Combine estimated dish demands and minimum preorder floors; allocate chicken rice and chicken noodle soup portions ≤ 65; emit capacity status message. | `meal_planning.py` | M2 |
-| 4 | UI & Visualization | Provide interactive Streamlit dashboard for daily parameters, live preorder switching, KPI cards, comparison table, and bar chart. | `app.py` | M2 |
+| No. | Component (Sub-problem) | Specific Responsibilities | Module File |
+| :---: | :--- | :--- | :--- |
+| 1 | Data Processing & Demand Forecasting | Load historical sales and preorders; adjust for early stockout (40 chicken rice sold out at 11:45); apply event uplift. | `data_processing.py`, `demand_prediction.py` |
+| 2 | Preorder Management | Separate fixed preorders from the 4 switchable chicken rice preorders; compute updated preorder counts and min/max bounds for 0–4 switches. | `preorder_management.py` |
+| 3 | Meal Allocation | Combine estimated dish demands and minimum preorder floors; allocate chicken rice and chicken noodle soup portions ≤ 65; emit capacity status message. | `meal_planning.py` |
+| 4 | UI & Visualization | Provide interactive Streamlit dashboard for daily parameters, live preorder switching, KPI cards, comparison table, and bar chart. | `app.py` |
 
 ### 5.4. Benefits of This Decomposition
 
-* **Separation of Concerns:** Changes to M1's forecasting formulas do not break M2's allocation logic or Streamlit UI as long as the input/output contract is preserved.
-* **Independent Verification:** Each module has dedicated unit tests (`tests/test_prediction.py` for M1 and `tests/test_planning.py` for M2) that verify correctness independently and together.
+* **Separation of Concerns:** Changes to forecasting formulas do not break allocation logic or the Streamlit UI as long as the input/output contract is preserved.
+* **Independent Verification:** Dedicated unit test suites (`tests/test_prediction.py` and `tests/test_planning.py`) verify each module independently and end-to-end.
 
 ---
 
@@ -161,7 +155,7 @@ Sales from comparable days, such as previous Mondays, may help estimate demand f
 
 ### 6.2. Sold-out Patterns
 
-An early sell-out is a signal that recorded sales may underestimate demand. In the given scenario, 40 rice portions were sold before more customers requested the dish. Actual demand was therefore greater than 40, but its exact value is unknown. M1 adds the exact unmet count when available. For the sample rice record, it applies the assumed alpha of 0.15, yielding an adjusted estimate of 46 portions.
+An early sell-out is a signal that recorded sales may underestimate demand. In the given scenario, 40 rice portions were sold before more customers requested the dish. Actual demand was therefore greater than 40, but its exact value is unknown. The forecasting module adds the exact unmet count when available. For the sample rice record, it applies the assumed alpha of 0.15, yielding an adjusted estimate of 46 portions.
 
 ### 6.3. School Event Patterns
 
@@ -218,7 +212,7 @@ Planning-day information:
 
 ### 7.4. Assumptions
 
-The prototype treats one portion of either dish as one unit of the shared capacity, as specified by the scenario. Missing noodle sales, full preorder counts, unmet rice demand, and event effects must be supplied separately or represented by explicit assumptions. The model treats M1 forecasts as total demand, including preorders. M2 reserves known orders within that demand and transfers portions between dishes when customers switch. Any synthetic records used for demonstration should be labelled as simulated data.
+The prototype treats one portion of either dish as one unit of the shared capacity, as specified by the scenario. Missing noodle sales, full preorder counts, unmet rice demand, and event effects must be supplied separately or represented by explicit assumptions. The model treats demand forecasts as total demand, including preorders, reserves known orders within that demand, and transfers portions between dishes when customers switch. Any synthetic records used for demonstration are labelled as simulated data.
 
 Source: [1] Project Topics, Topic 3: Planning Cafeteria Meals, p. 1. Computational thinking structure follows CSC10014 – Computational Thinking, Project: Smart Virtual Assistant System, pp. 3–4.
 
@@ -226,10 +220,10 @@ Source: [1] Project Topics, Topic 3: Planning Cafeteria Meals, p. 1. Computation
 
 ## 8. Algorithm Design
 
-### 8.1. Demand Prediction Algorithm (Role 1 / M1)
+### 8.1. Demand Prediction Algorithm
 
 #### 8.1.1. Algorithm Selection
-The proposed system uses an **Adjusted Weighted Moving Average (AWMA)** algorithm to estimate customer demand for each dish, combining:
+The system uses an **Adjusted Weighted Moving Average (AWMA)** algorithm to estimate customer demand for each dish, combining:
 * Adjustment for unmet demand caused by early sell-out.
 * Weighted Moving Average for historical demand estimation.
 * Adjustment for upcoming school events.
@@ -257,7 +251,7 @@ This approach is selected because it is simple, explainable, computationally eff
 #### 8.1.5. Advantages
 * Easy to implement and maintain; does not require a large training dataset; transparent and explainable; accounts for early sell-outs and school events.
 
-### 8.2. Meal Allocation Algorithm (Role 2 / M2)
+### 8.2. Meal Allocation Algorithm
 
 #### 8.2.1. Algorithm Selection & Objectives
 The allocation module (`preorder_management.py` + `meal_planning.py`) combines **Preorder Switch Bounds** with **Floor-Protected Proportional Capacity Allocation**:
@@ -269,17 +263,11 @@ The allocation module (`preorder_management.py` + `meal_planning.py`) combines *
 
 ## 9. Flowchart and Pseudocode
 
-### 9.1. Overall System Flowchart
+### 9.1. Overall System Workflow
 
-The overall system workflow illustrates how the Smart Cafeteria Meal Planning Assistant processes input data and generates meal preparation recommendations across M1 (`data_processing.py`, `demand_prediction.py`) and M2 (`preorder_management.py`, `meal_planning.py`, `app.py`).
+The overall system processes historical sales data (`data_processing.py`, `demand_prediction.py`) to estimate raw dish demand, then applies preorder switch adjustments (`preorder_management.py`) and constrained capacity allocation (`meal_planning.py`) before presenting the final plan in the Streamlit dashboard (`app.py`).
 
-*(Insert Overall System Flowchart image here.)*
-
-### 9.2. Demand Prediction Flowchart (Role 1 / M1)
-
-*(Insert Demand Prediction Flowchart image here.)*
-
-### 9.3. Demand Prediction Pseudocode & Complexity (Role 1 / M1)
+### 9.2. Demand Prediction Pseudocode & Complexity
 
 ```text
 ALGORITHM PredictDemand(records, event, beta):
@@ -327,7 +315,7 @@ ALGORITHM PredictAllDishes(rice_records, noodle_records, event, rice_beta, noodl
 * **Time Complexity:** `O(n)` where `n` is the number of historical records per dish.
 * **Auxiliary Space Complexity:** `O(1)`.
 
-### 9.4. Meal Allocation Flowchart (Role 2 / M2)
+### 9.3. Meal Allocation Flow
 
 1. **Start** → Receive `fixed_rice`, `fixed_noodles`, `switchable_to_noodles` (0–4), `max_switchable` (4), `est_rice_demand`, `est_noodle_demand`, and `max_capacity` (65).
 2. **Preorder Adjustment (`adjust_preorders`):** Validate non-negative counts and `0 <= switchable_to_noodles <= max_switchable`; compute `rice_min = fixed_rice`, `noodle_min = fixed_noodles`, and updated preorder totals.
@@ -338,9 +326,7 @@ ALGORITHM PredictAllDishes(rice_records, noodle_records, event, rice_beta, noodl
    * Else (`exceeds_capacity`): reserve `min_rice` and `min_noodles` first (or split proportionally if `min_rice + min_noodles >= max_capacity`), then distribute `remaining_cap` proportionally to remaining demand above minimums.
 5. **Output** → Return `prep_rice`, `prep_noodles`, `total_allocated`, `total_estimated_demand`, `exceeds_capacity`, and `status_message` → **End**.
 
-*(Insert Meal Allocation Flowchart image here.)*
-
-### 9.5. Meal Allocation Pseudocode & Complexity (Role 2 / M2)
+### 9.4. Meal Allocation Pseudocode & Complexity
 
 ```text
 FUNCTION adjust_preorders(fixed_rice, fixed_noodles, switchable_to_noodles, max_switchable = 4):
@@ -428,7 +414,7 @@ The **Smart Cafeteria Meal Planning Assistant** is built as an interactive web a
 
 1. **Kitchen Constraint – `Total Ingredient Capacity (portions)`** (`65` default, `1–500`).
 2. **Comparable Day Sales (Last Monday):**
-   * `Load historical records from data/sales.csv`: Optional checkbox to load M1's historical CSV directly.
+   * `Load historical records from data/sales.csv`: Optional checkbox to load historical CSV records directly.
    * `Chicken Rice Sold` (`40` default), `Sold out at 11:45 (unmet demand unlogged)` checkbox, and `Sold-out adjustment alpha` slider (`0.0–0.5`, default `0.15`).
    * `Chicken Noodle Soup Sold (comparable day)` (`25` default): Editable input provided by the manager.
 3. **Next Monday Factors & Preorders:**
@@ -442,8 +428,6 @@ The **Smart Cafeteria Meal Planning Assistant** is built as an interactive web a
 * **Smart Capacity Warning & Kitchen Confirmation:** `st.warning` when estimated demand exceeds `max_capacity` (otherwise `st.info`), plus `st.success` when clicking `Confirm Plan for Kitchen`.
 * **Altair Chart (`Estimated Demand vs. Allocated Prep`) & `Switch Sensitivity (0 / 2 / 4 Switches)` Table:** Grouped bar chart comparing estimated demand vs. allocated prep alongside a 3-scenario switch sensitivity table (`0 / 4`, `2 / 4`, `4 / 4`).
 
-*(Insert 2–3 screenshots of the running Streamlit UI here.)*
-
 ---
 
 ## 11. Testing & Evaluation
@@ -456,12 +440,12 @@ Run the full test suite from the repository root with:
 py -3.14 -m pytest -v
 ```
 
-* **Result:** **18 passed in 0.14s** (`13` tests in `tests/test_prediction.py` for M1 + `5` tests in `tests/test_planning.py` for M2).
+* **Result:** **18 passed in 0.14s** (`13` tests in `tests/test_prediction.py` + `5` tests in `tests/test_planning.py`).
 
-### 11.2. M1 Test Coverage (`tests/test_prediction.py`)
+### 11.2. Demand Prediction Test Coverage (`tests/test_prediction.py`)
 Covers ordinary sales, known and unknown unmet demand, sell-outs without evidence of unmet demand, event adjustment, weighted averaging (`0.5, 0.3, 0.2`), invalid inputs, and CSV integration (`50` rice and `28` noodle portions with `event=True`).
 
-### 11.3. M2 Test Coverage (`tests/test_planning.py`)
+### 11.3. Meal Planning Test Coverage (`tests/test_planning.py`)
 * `test_preorder_switches_zero_and_four`: Verifies `0` switches (`9` rice, `3` noodles) and `4` switches (`5` rice, `7` noodles).
 * `test_preorder_invalid_switch_raises`: Verifies `ValueError` when `switchable_to_noodles > max_switchable`.
 * `test_allocate_meals_respects_capacity_cap`: Verifies `prep_rice + prep_noodles == 65` and `exceeds_capacity is True` when demand exceeds `65`.
@@ -470,10 +454,8 @@ Covers ordinary sales, known and unknown unmet demand, sell-outs without evidenc
 
 ### 11.4. End-to-End Integration Check
 Using `data/sales.csv` with `event=True` (`beta = 0.20`) and `2` preorder switches:
-* M1 (`predict_all_dishes`): `est_rice_demand = 50`, `est_noodle_demand = 28` (total `78`).
-* M2 (`allocate_meals`, cap `65`): `prep_rice = 40`, `prep_noodles = 25`, `total_allocated = 65`, `exceeds_capacity = True`.
-
-*(Insert screenshot of terminal running pytest here.)*
+* Demand forecast (`predict_all_dishes`): `est_rice_demand = 50`, `est_noodle_demand = 28` (total `78`).
+* Meal allocation (`allocate_meals`, cap `65`): `prep_rice = 40`, `prep_noodles = 25`, `total_allocated = 65`, `exceeds_capacity = True`.
 
 ---
 
@@ -493,5 +475,5 @@ Using `data/sales.csv` with `event=True` (`beta = 0.20`) and `2` preorder switch
 
 The **Smart Cafeteria Meal Planning Assistant** turns an uncertain daily cafeteria planning problem into a repeatable, data-driven workflow:
 * **Computational Thinking Applied:** Applied Decomposition, Pattern Recognition (early stockout at 11:45 and 0–4 preorder switches), Abstraction, and Algorithm Design (`AWMA` + constrained proportional allocation).
-* **Effective 2-Role Collaboration:** Cleanly separated M1 (`data_processing.py`, `demand_prediction.py`) and M2 (`preorder_management.py`, `meal_planning.py`, `app.py`), verified by 18/18 passing automated tests and an interactive Streamlit dashboard.
+* **Modular Architecture:** Cleanly separated data processing and demand forecasting (`data_processing.py`, `demand_prediction.py`) from preorder handling, constrained allocation, and the Streamlit UI (`preorder_management.py`, `meal_planning.py`, `app.py`), verified by 18/18 passing automated tests.
 * **Practical Value:** Helps the cafeteria manager balance stockout risk and leftovers within the 65-portion limit before confirming final counts with the kitchen.
