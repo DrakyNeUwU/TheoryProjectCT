@@ -2,6 +2,7 @@
 
 import math
 
+import altair as alt
 import pandas as pd
 import streamlit as st
 
@@ -63,16 +64,11 @@ def _fallback_predict_all_dishes(
 
 
 def _apply_stitch_theme() -> None:
-    """Apply clean light-mode styling aligned with the Stitch UI design."""
+    """Apply clean light-mode card polish on top of .streamlit/config.toml."""
     st.markdown(
         """
         <style>
-        .stApp {
-            background-color: #F8FAFC;
-            color: #0F172A;
-        }
         [data-testid="stSidebar"] {
-            background-color: #FFFFFF;
             border-right: 1px solid #E2E8F0;
         }
         div[data-testid="stMetric"] {
@@ -80,6 +76,9 @@ def _apply_stitch_theme() -> None:
             border: 1px solid #E2E8F0;
             border-radius: 12px;
             padding: 16px 20px;
+        }
+        div[data-testid="stProgress"] > div > div > div > div {
+            background-color: #10B981;
         }
         </style>
         """,
@@ -282,14 +281,48 @@ chart_col, table_col = st.columns([1.2, 1])
 
 with chart_col:
     st.subheader("Estimated Demand vs. Allocated Prep")
-    comparison_df = pd.DataFrame(
+    chart_df = pd.DataFrame(
         {
-            "Dish": ["Chicken Rice", "Chicken Noodle Soup"],
-            "Estimated Demand": [est_rice_demand, est_noodle_demand],
-            "Recommended Portions": [plan["prep_rice"], plan["prep_noodles"]],
+            "Dish": [
+                "Chicken Rice",
+                "Chicken Rice",
+                "Chicken Noodle Soup",
+                "Chicken Noodle Soup",
+            ],
+            "Type": [
+                "Estimated Demand",
+                "Recommended Portions",
+                "Estimated Demand",
+                "Recommended Portions",
+            ],
+            "Portions": [
+                est_rice_demand,
+                plan["prep_rice"],
+                est_noodle_demand,
+                plan["prep_noodles"],
+            ],
         }
     )
-    st.bar_chart(comparison_df.set_index("Dish"))
+    grouped_chart = (
+        alt.Chart(chart_df)
+        .mark_bar(cornerRadiusTopLeft=4, cornerRadiusTopRight=4)
+        .encode(
+            x=alt.X("Dish:N", axis=alt.Axis(labelAngle=0, title=None)),
+            xOffset="Type:N",
+            y=alt.Y("Portions:Q", title="Portions"),
+            color=alt.Color(
+                "Type:N",
+                scale=alt.Scale(
+                    domain=["Estimated Demand", "Recommended Portions"],
+                    range=["#94A3B8", "#047857"],
+                ),
+                legend=alt.Legend(orient="bottom", title=None),
+            ),
+            tooltip=["Dish", "Type", "Portions"],
+        )
+        .properties(height=280)
+    )
+    st.altair_chart(grouped_chart, use_container_width=True)
 
 with table_col:
     st.subheader("Switch Sensitivity (0 / 2 / 4 Switches)")
