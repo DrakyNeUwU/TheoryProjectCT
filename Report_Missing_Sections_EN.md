@@ -4,6 +4,28 @@ Note: This document is formatted in clean, plain English for direct copy-paste i
 
 ---
 
+## 1. Group Members
+
+### 1.1. Information
+
+| Field | Value |
+| :--- | :--- |
+| Course | Computational Thinking |
+| Class | 25C07 |
+| Lecturer | Teacher: Võ Nhật Tân |
+| Group | 25127151-25127375 |
+| Members | Nguyễn Ngọc Anh Thư - Nguyễn Huy Khánh |
+
+### 1.2. Contribution
+
+| Student | MSSV | Contribution (%) |
+| :--- | :--- | :---: |
+| NGUYEN NGOC ANH THU | 25127151 | 50 |
+| NGUYEN HUY KHANH | 25127375 | 50 |
+| TOTAL | | 100 |
+
+---
+
 ## 4. Use Case Diagram
 
 ### 4.1. Actors
